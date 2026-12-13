@@ -2,6 +2,19 @@
 
 **English** | [Русский](README.ru.md)
 
+<div align="center">
+
+<img src="https://img.shields.io/badge/Go-1.24-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.24">
+<img src="https://img.shields.io/badge/Vue-3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3">
+<img src="https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 5">
+<img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 3">
+<img src="https://img.shields.io/badge/SQLite-WAL-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+<img src="https://img.shields.io/badge/PowerDNS-4.x-E32A26?style=for-the-badge" alt="PowerDNS 4.x">
+<img src="https://img.shields.io/badge/Docker-ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+<img src="https://img.shields.io/badge/License-Apache_2.0-D22128?style=for-the-badge&logo=apache&logoColor=white" alt="License: Apache-2.0">
+
+</div>
+
 Web control panel for **PowerDNS Authoritative**: a single Go binary serves the SPA
 (embedded via `//go:embed`) and its own REST API, acting as a proxy layer over the
 PowerDNS HTTP API. **The PowerDNS X-API-Key never leaves the backend** — the
@@ -680,3 +693,20 @@ metadata, export/import, reverse zones, templates, monitoring, search), **P1**
 (per-zone ACL and groups, TOTP, sessions and rate-limit, DynDNS 2, API tokens and OpenAPI)
 and **P2** (RRSet comments, bulk operations, rollback from the audit, SMTP notifications,
 Prometheus metrics, English localization) are implemented.
+
+## Languages
+
+- Backend: Go
+- Frontend: JavaScript (Vue 3 single-file components), CSS (Tailwind CSS)
+- Config and API formats: YAML, JSON, OpenAPI 3.1
+
+## License
+
+Released under the [Apache License 2.0](LICENSE).
+
+Copyright 2026 PowerDNSGoAdmin contributors.
+
+Third-party dependencies remain under their own licenses: the Go modules (chi, sqlx,
+go-sqlite, jwt, bcrypt, yaml, go-qrcode) and the frontend packages (Vue, Pinia,
+Vue Router, Axios, Vite, Tailwind CSS, PostCSS, Autoprefixer) are distributed under
+their respective open-source licenses.
