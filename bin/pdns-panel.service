@@ -1,0 +1,30 @@
+[Unit]
+Description=PowerDNS Admin (single binary panel)
+Documentation=file:///opt/pdns-panel/config.yaml
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pdns-panel
+Group=pdns-panel
+WorkingDirectory=/opt/pdns-panel
+ExecStart=/opt/pdns-panel/pdns-panel -config /opt/pdns-panel/config.yaml
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pdns-panel
+
+# Ограничение прав: панель пишет только в свой каталог (config.yaml, panel.db)
+#NoNewPrivileges=true
+#PrivateTmp=true
+#ProtectSystem=strict
+#ProtectHome=true
+#ProtectKernelTunables=true
+#ProtectControlGroups=true
+#RestrictSUIDSGID=true
+#ReadWritePaths=/opt/pdns-panel
+
+[Install]
+WantedBy=multi-user.target

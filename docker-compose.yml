@@ -1,0 +1,44 @@
+# Пример docker-compose для панели, работающей рядом с powerdns-admin.
+# Запуск:  docker compose up -d --build
+#
+# Порт выбран 3001, чтобы не конфликтовать с powerdns-admin (9191).
+# Все настройки можно задать переменными окружения PANEL_* — сам config.json
+# создастся в томе /data при первом запуске, туда же ляжет panel.db.
+
+services:
+  pdns-go-admin:
+    build:
+      context: .
+      args:
+        VERSION: "1.0.0"
+        BUILD_DATE: "${BUILD_DATE:-}"
+    # Готовый образ (если не хотите собирать сами):
+    # image: pdns-go-admin:1.0.0
+    container_name: pdns-go-admin
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./data-pdns-go:/data
+    environment:
+      PANEL_LISTEN: ":3000"
+      PANEL_DB_PATH: /data/panel.db
+      # PowerDNS API. Если PowerDNS на этом же хосте, используется его адрес;
+      # 127.0.0.1 внутри контейнера указывает на сам контейнер.
+      PANEL_PDNS_API_URL: "http://192.168.200.85:8081"
+      PANEL_PDNS_API_KEY: "40c89f2a-e2f3-4ff8-a245-3547111f6677"
+      PANEL_PDNS_SERVER_ID: "localhost"
+      # true — только если панель стоит за HTTPS-прокси
+      PANEL_COOKIE_SECURE: "false"
+      # SMTP (необязательно):
+      # PANEL_SMTP_ENABLED: "true"
+      # PANEL_SMTP_HOST: "smtp.example.org"
+      # PANEL_SMTP_PORT: "587"
+      # PANEL_SMTP_USERNAME: "panel"
+      # PANEL_SMTP_PASSWORD: "секрет"
+      # PANEL_SMTP_FROM: "pdns-panel@example.org"
+      TZ: "Europe/Moscow"
+    # Если PowerDNS слушает только localhost хоста — раскомментируйте:
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"

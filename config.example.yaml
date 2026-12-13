@@ -1,0 +1,69 @@
+# PowerDNS Admin — пример конфигурации панели.
+# Скопируйте в config.yaml (или дайте панели создать файл при первом запуске).
+# Формат YAML; JSON тоже принимается. Переменные окружения PANEL_* имеют
+# приоритет над значениями из этого файла.
+
+# Адрес панели: ":3000" — все интерфейсы, "127.0.0.1:3000" — только локально.
+listen: ":3000"
+
+# true — если панель доступна по HTTPS (через reverse proxy).
+cookie_secure: false
+
+# Файл базы панели: пользователи, сессии, аудит.
+database_path: "panel.db"
+
+# Публичный адрес панели — подставляется в письма уведомлений.
+public_url: ""
+
+# Время жизни токенов: access — минуты, refresh — дни.
+access_ttl_minutes: 15
+refresh_ttl_days: 7
+
+# Подключение к HTTP API PowerDNS (в pdns.conf: api=yes, webserver=yes, api-key=...).
+powerdns:
+  api_url: "http://127.0.0.1:8081"
+  api_key: "CHANGE_ME"
+  server_id: "localhost"
+  timeout_seconds: 10
+
+# Учётная запись администратора, создаваемая при ПЕРВОМ запуске на пустой базе.
+# Панель хранит только bcrypt-хэш и потребует сменить пароль при первом входе.
+# password также используется при аварийном сбросе (reset_password: true).
+# reset_password читается только из файла, env-переопределения нет.
+admin:
+  username: "admin"
+  password: "admin_password"
+  # true — аварийный сброс: при КАЖДОМ запуске сделать admin.username
+  # активным администратором с паролем admin.password, завершить сессии
+  # и отключить 2FA. После восстановления обязательно поставьте false.
+  reset_password: false
+
+# Значения по умолчанию для новых зон и записей.
+defaults:
+  nameservers: ["ns1.example.net.", "ns2.example.net."]
+  record_ttl: 3600
+
+# Секрет для подписи токенов: сгенерируется автоматически, если оставить пустым.
+# Смена значения завершает все активные сессии.
+jwt_secret: ""
+
+# Метрики Prometheus (GET /metrics). Токен необязателен.
+metrics:
+  enabled: false
+  path: "/metrics"
+  token: ""
+
+# Уведомления по почте: вход с нового IP, сброс пароля, создание учётной записи.
+smtp:
+  enabled: false
+  host: ""
+  port: 587
+  username: ""
+  password: ""
+  from: ""
+  tls: "starttls"          # none | starttls | tls
+  insecure_skip_verify: false
+  timeout_seconds: 15
+  notify_on_login_new_ip: true
+  notify_on_password_reset: true
+  notify_on_user_created: true

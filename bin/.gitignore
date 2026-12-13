@@ -1,0 +1,6 @@
+﻿# Бинарники собираются командой: make dist
+pdns-panel-linux-*
+
+# config.json содержит API-ключ PowerDNS — в репозиторий не попадает.
+# Шаблон без секрета: config.example.json в корне проекта.
+config.json

@@ -1,0 +1,31 @@
+# Собираем только нужное: фронтенд собирается внутри образа, поэтому его
+# артефакты и зависимости в контекст не попадают.
+frontend/node_modules
+frontend/dist
+
+.git
+.gitignore
+.kilo
+*.md
+!README.md
+
+# Локальное состояние панели никогда не должно попадать в образ
+config.json
+config.example.json
+*.db
+*.db-wal
+*.db-shm
+data
+data-*
+
+# Артефакты сборки и тестов
+pdns-panel
+pdns-panel.exe
+*.exe
+*.log
+coverage.out
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml

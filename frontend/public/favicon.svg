@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="PowerDNS Admin">
+  <rect width="24" height="24" rx="5" fill="#2563eb" />
+  <g stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M12 4.75 18.75 8.5v7L12 19.25 5.25 15.5v-7L12 4.75Z" />
+    <path d="M12 12v7.25M12 12l6.75-3.5M12 12 5.25 8.5" />
+  </g>
+</svg>
